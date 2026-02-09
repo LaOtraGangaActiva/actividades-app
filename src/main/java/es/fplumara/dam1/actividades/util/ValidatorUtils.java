@@ -16,8 +16,6 @@ public class ValidatorUtils {
                 List<String> errors = violations.stream()
                         .map(v ->v.getPropertyPath().toString() + ": "+v.getMessage())
                         .toList();
-
-
                 throw new ObjectValidationError(errors);
             }
         }

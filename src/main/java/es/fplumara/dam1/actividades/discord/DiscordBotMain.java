@@ -10,18 +10,20 @@ public class DiscordBotMain {
     private static final String GUILD_ID = "1468562039793385636";
 
     public static void main(String[] args) throws Exception {
+
+        // Token del bot desde variable de entorno
         String token = System.getenv("DISCORD_TOKEN");
         if (token == null || token.isBlank()) {
             throw new IllegalStateException("Falta DISCORD_TOKEN en variables de entorno");
         }
 
-        // 2) Arrancamos JDA
+        // Arranque del bot
         JDA jda = JDABuilder.createDefault(token)
                 .addEventListeners(new DiscordCommands())
                 .build()
                 .awaitReady();
 
-        // 3) Registramos slash commands
+        // Registro de comandos slash
         var guild = jda.getGuildById(GUILD_ID);
         if (guild == null) {
 
@@ -31,5 +33,16 @@ public class DiscordBotMain {
         guild.upsertCommand("ping","Pasa la bola!").queue();
         guild.upsertCommand("hora","Devuelve la hora") .addOption(OptionType.STRING, "zone", "Lugar del mundo").queue();
 
+        // /hora zone:<string>
+        guild.upsertCommand("hora", "Dime la hora")
+                .addOption(OptionType.STRING, "zone", "Zona horaria (UTC, Europe/Madrid, etc)", true)
+                .queue();
+
+        // /email to subject body
+        guild.upsertCommand("email", "Enviar un email")
+                .addOption(OptionType.STRING, "to", "Correo destino", true)
+                .addOption(OptionType.STRING, "subject", "Asunto", true)
+                .addOption(OptionType.STRING, "body", "Contenido del email", true)
+                .queue();
     }
 }

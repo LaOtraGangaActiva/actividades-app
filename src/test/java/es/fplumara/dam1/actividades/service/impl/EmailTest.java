@@ -8,10 +8,8 @@ public class EmailTest {
 
             emailService.sendEmail(
                     "ghaforyfarzia@gmail.com",
-                    "Testing ",
-                    "It works!!!!!! "
+                    "See if it works",
+                    "It did!!"
             );
-        }
-    }
-
+        }}
 
