@@ -1,7 +1,5 @@
 package es.fplumara.dam1.actividades.discord;
 
-import es.fplumara.dam1.actividades.service.EmailService;
-import es.fplumara.dam1.actividades.service.impl.EmailServiceImpl;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 

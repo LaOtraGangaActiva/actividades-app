@@ -6,8 +6,8 @@ import net.dv8tion.jda.api.interactions.commands.OptionType;
 
 public class DiscordBotMain {
 
-    // ID (guild)
-    private static final String GUILD_ID = "1464571345055518808";
+    // Pon aquí el ID del servidor de pruebas (Guild ID)
+    private static final String GUILD_ID = "1468562039793385636";
 
     public static void main(String[] args) throws Exception {
 
@@ -26,11 +26,12 @@ public class DiscordBotMain {
         // Registro de comandos slash
         var guild = jda.getGuildById(GUILD_ID);
         if (guild == null) {
-            throw new IllegalStateException("No se encontró el guild con ID " + GUILD_ID);
+
+            throw new IllegalStateException("No encuentro el guild con id " + GUILD_ID);
         }
 
-        // /ping
-        guild.upsertCommand("ping", "Pasa la bola").queue();
+        guild.upsertCommand("ping","Pasa la bola!").queue();
+        guild.upsertCommand("hora","Devuelve la hora") .addOption(OptionType.STRING, "zone", "Lugar del mundo").queue();
 
         // /hora zone:<string>
         guild.upsertCommand("hora", "Dime la hora")
