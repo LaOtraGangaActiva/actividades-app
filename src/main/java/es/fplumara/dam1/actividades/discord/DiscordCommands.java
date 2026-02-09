@@ -1,4 +1,7 @@
 package es.fplumara.dam1.actividades.discord;
+
+import es.fplumara.dam1.actividades.service.EmailService;
+import es.fplumara.dam1.actividades.service.impl.EmailServiceImpl;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 
@@ -7,35 +10,62 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.TimeZone;
 
-import static java.time.ZoneOffset.UTC;
-
 public class DiscordCommands extends ListenerAdapter {
 
-        @Override
-        public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
+    // Servicio de email (reutilizamos el que ya existe)
+    private final EmailService emailService = new EmailServiceImpl();
 
-            switch (event.getName()) {
+    @Override
+    public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
 
-                case "ping":
-                    event.reply("pong!").queue();
-                    break;
+        switch (event.getName()) {
 
-                case "hora":
+            case "ping":
+                event.reply("pong! ").queue();
+                break;
+
+            case "hora":
+                try {
                     String zone = event.getOption("zone").getAsString();
 
-                    try {
-                        Date date = new Date();
-                        DateFormat df = new SimpleDateFormat("HH:mm:ss");
-                        df.setTimeZone(TimeZone.getTimeZone(UTC));
-                        String horaFormateada = df.format(date);
+                    Date date = new Date();
+                    DateFormat df = new SimpleDateFormat("HH:mm:ss");
+                    df.setTimeZone(TimeZone.getTimeZone(zone));
 
-                        event.reply("Hours en " + zone + ": " + horaFormateada)
-                                .queue();
+                    String horaFormateada = df.format(date);
+                    event.reply("Hora en **" + zone + "**: " + horaFormateada).queue();
 
-                    } catch (Exception e) {
-                        event.reply(" Zona horar invali").queue();
-                    }
-                    break;
-            }
+                } catch (Exception e) {
+                    event.reply("Zona horaria inválida").queue();
+                }
+                break;
+
+            case "email":
+                try {
+                    String to = event.getOption("to").getAsString();
+                    String subject = event.getOption("subject").getAsString();
+                    String body = event.getOption("body").getAsString();
+
+                    emailService.sendEmail(to, subject, body);
+
+                    event.reply(" Email enviado correctamente a " + to).queue();
+
+                } catch (Exception e) {
+                    event.reply(" Error enviando el email: " + e.getMessage()).queue();
+                }
+                break;
+
+            default:
+                event.reply("Comando no reconocido").queue();
         }
     }
+}
+
+
+
+
+
+
+
+
+//Going to use ZOHO

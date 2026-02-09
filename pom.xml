@@ -22,6 +22,7 @@
         <jakarta-validation.version>3.1.1</jakarta-validation.version>
         <hibernate-validator.version>9.1.0.Final</hibernate-validator.version>
         <jda.version>6.3.0</jda.version> <!-- JDA actual -->
+        <javackar-mail.version>2.0.2</javackar-mail.version> <!--Mail service-->
     </properties>
 
 
@@ -141,11 +142,17 @@
             <version>4.0.2</version>
         </dependency>
             <!-- JDA (Discord) -->
-            <dependency>
+        <dependency>
                 <groupId>net.dv8tion</groupId>
                 <artifactId>JDA</artifactId>
                 <version>6.3.0</version>
-            </dependency>
+        </dependency>
+        <!--Mail service-->
+        <dependency>
+                <groupId>com.sun.mail</groupId>
+                <artifactId>jakarta.mail</artifactId>
+                <version>${javackar-mail.version}</version>
+        </dependency>
 
 
 
